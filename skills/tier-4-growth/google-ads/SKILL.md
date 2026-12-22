@@ -170,6 +170,7 @@ for row in response:
 ### Find Wasted Spend (Zero-Conversion Keywords)
 
 ```python
+# 500000000 micros = $500. DURING has no 90-day option, so use explicit dates.
 query = """
     SELECT 
         ad_group_criterion.keyword.text,
@@ -180,8 +181,8 @@ query = """
         metrics.impressions
     FROM keyword_view
     WHERE metrics.conversions = 0
-      AND metrics.cost_micros > 500000000  /* $500 in micros */
-      AND segments.date DURING LAST_90_DAYS
+      AND metrics.cost_micros > 500000000
+      AND segments.date BETWEEN 'YYYY-MM-DD' AND 'YYYY-MM-DD'
       AND ad_group_criterion.status = 'ENABLED'
     ORDER BY metrics.cost_micros DESC
     LIMIT 100
